@@ -433,6 +433,11 @@ st.markdown(
     }}
     [data-testid="stAppViewContainer"] {{ max-width: 100%; }}
 
+    /* Force readable text color in main content, regardless of theme */
+    .main, .main * {{
+        color: #111111;
+    }}
+
     /* Native Streamlit header */
     header[data-testid="stHeader"] {{
         background: linear-gradient(90deg, {MAROON_DARK}, {MAROON});
@@ -523,6 +528,7 @@ st.markdown(
         background: #ffffff;
         box-shadow: 0 10px 24px rgba(0,0,0,0.05);
         border: 1px solid rgba(114,47,55,0.08);
+        color: #111111;
     }}
     .verite-card-header {{
         font-size: 0.9rem;
@@ -556,6 +562,7 @@ st.markdown(
         border-radius: 10px;
         border-left: 4px solid {MAROON};
         background: {MAROON_BG};
+        color: #111111;
         max-width: 100%;
         box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }}

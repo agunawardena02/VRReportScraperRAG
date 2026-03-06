@@ -8,6 +8,8 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 
+from app_config import require_api_key
+
 load_dotenv()
 
 # ===== CONFIG =====
@@ -50,9 +52,7 @@ def build_vector_db() -> None:
     chunks = splitter.split_documents(docs)
     print(f"Split into {len(chunks)} chunks")
 
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    if not api_key:
-        raise SystemExit("Set GEMINI_API_KEY or GOOGLE_API_KEY in .env for embeddings.")
+    api_key = require_api_key()
     embeddings = GoogleGenerativeAIEmbeddings(model=EMBED_MODEL, google_api_key=api_key)
 
     print(f"Building FAISS index in {FAISS_DIR}")
@@ -63,8 +63,7 @@ def build_vector_db() -> None:
 
 
 if __name__ == "__main__":
-    if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
-        raise SystemExit("Set GEMINI_API_KEY or GOOGLE_API_KEY in .env")
+    require_api_key()
     download_publication()
     build_vector_db()
 

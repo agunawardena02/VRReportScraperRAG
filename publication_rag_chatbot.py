@@ -6,6 +6,8 @@ from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmb
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
 
+from app_config import require_api_key
+
 load_dotenv()
 
 DATA_DIR = pathlib.Path("data")
@@ -18,7 +20,7 @@ CHAT_MODEL = "gemini-2.5-flash"
 
 
 def load_vector_db() -> FAISS:
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    api_key = require_api_key()
     embeddings = GoogleGenerativeAIEmbeddings(model=EMBED_MODEL, google_api_key=api_key)
     vectordb = FAISS.load_local(
         str(FAISS_DIR),
@@ -55,7 +57,7 @@ When answering:
         ]
     )
 
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    api_key = require_api_key()
     llm = ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0.1, google_api_key=api_key)
 
     def run(question: str) -> str:
@@ -69,8 +71,7 @@ When answering:
 
 
 def main() -> None:
-    if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
-        raise SystemExit("Set GEMINI_API_KEY or GOOGLE_API_KEY in your environment or .env file")
+    require_api_key()
 
     if not FAISS_DIR.exists():
         raise SystemExit(

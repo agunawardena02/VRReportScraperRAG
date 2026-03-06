@@ -3,10 +3,9 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-if not api_key:
-    print("Set GEMINI_API_KEY or GOOGLE_API_KEY in .env")
-    exit(1)
+from app_config import require_api_key
+
+api_key = require_api_key()
 
 from google import genai
 from google.genai import types

@@ -820,10 +820,13 @@ if load_clicked:
 # ---------- Loaded publication (persistent display) ----------
 if st.session_state.get("pub_loaded") and st.session_state.get("qa") is not None:
     title = st.session_state.get("loaded_title") or "Publication loaded"
-    st.markdown("#### Loaded publication")
-    st.markdown(f"**{title}**")
+    st.markdown('<p class="verite-card-header">Loaded publication</p>', unsafe_allow_html=True)
+    st.markdown(f'<p style="font-weight:600; color:#111111;">{title}</p>', unsafe_allow_html=True)
     if st.session_state.get("loaded_url"):
-        st.markdown(f"[Open PDF link]({st.session_state.loaded_url})")
+        st.markdown(
+            f'<a href="{st.session_state.loaded_url}" target="_blank" style="color:{MAROON}; text-decoration:underline;">Open source link</a>',
+            unsafe_allow_html=True,
+        )
     st.markdown("---")
 
 # ---------- Chat (only when a publication is loaded) ----------
